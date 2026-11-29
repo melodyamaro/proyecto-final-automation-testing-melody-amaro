@@ -1,0 +1,20 @@
+[
+  {
+    "id": "compra_mochila",
+    "usuario": "standard_user",
+    "clave": "secret_sauce",
+    "producto": "Sauce Labs Backpack",
+    "nombre": "Ana",
+    "apellido": "García",
+    "codigo_postal": "C1425"
+  },
+  {
+    "id": "compra_luz_bicicleta",
+    "usuario": "standard_user",
+    "clave": "secret_sauce",
+    "producto": "Sauce Labs Bike Light",
+    "nombre": "Luis",
+    "apellido": "Pérez",
+    "codigo_postal": "B1900"
+  }
+]
