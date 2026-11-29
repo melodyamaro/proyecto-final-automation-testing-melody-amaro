@@ -1,0 +1,35 @@
+[
+  {
+    "id": "usuario_estandar",
+    "usuario": "standard_user",
+    "clave": "secret_sauce",
+    "resultado": "exitoso"
+  },
+  {
+    "id": "usuario_visual",
+    "usuario": "visual_user",
+    "clave": "secret_sauce",
+    "resultado": "exitoso"
+  },
+  {
+    "id": "credenciales_invalidas",
+    "usuario": "usuario_invalido",
+    "clave": "clave_incorrecta",
+    "resultado": "error",
+    "mensaje": "Username and password do not match"
+  },
+  {
+    "id": "usuario_bloqueado",
+    "usuario": "locked_out_user",
+    "clave": "secret_sauce",
+    "resultado": "error",
+    "mensaje": "Sorry, this user has been locked out"
+  },
+  {
+    "id": "campos_vacios",
+    "usuario": "",
+    "clave": "",
+    "resultado": "error",
+    "mensaje": "Username is required"
+  }
+]
