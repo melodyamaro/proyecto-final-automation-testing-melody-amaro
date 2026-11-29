@@ -1,0 +1,19 @@
+# Entornos y caché
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.idea/
+.vscode/
+
+# Resultados de ejecución (se regeneran en cada corrida)
+reports/*.html
+reports/*.css
+reports/screenshots/*.png
+logs/*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
