@@ -32,6 +32,8 @@ def crear_navegador() -> webdriver.Chrome:
     opciones.add_experimental_option("excludeSwitches", ["enable-logging"])
 
     navegador = webdriver.Chrome(options=opciones)
+    # En headless de Linux el argumento --window-size a veces no aplica.
+    navegador.set_window_size(1920, 1080)
     navegador.set_page_load_timeout(TIMEOUT_PAGINA)
     # La sincronización se hace con esperas explícitas en las páginas.
     navegador.implicitly_wait(0)

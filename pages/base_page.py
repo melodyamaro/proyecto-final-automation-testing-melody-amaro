@@ -62,8 +62,24 @@ class BasePage:
         self.logger.info("Se completó el campo %s", localizador[1])
 
     def click(self, localizador: tuple) -> None:
-        self.esperar_clickeable(localizador).click()
+        """Hace click sin depender de las coordenadas del mouse.
+
+        En el Chrome headless de GitHub Actions el click nativo devolvía
+        éxito pero no activaba los botones de React: el carrito no sumaba,
+        el menú no se abría y el checkout no avanzaba. El click por script
+        dispara el mismo evento sobre el elemento ya localizado.
+        """
+        elemento = self.esperar_clickeable(localizador)
+        self.navegador.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});",
+            elemento,
+        )
+        self.navegador.execute_script("arguments[0].click();", elemento)
         self.logger.info("Click en %s", localizador[1])
+
+    def esperar_url(self, fragmento: str) -> None:
+        self.logger.info("Esperando que la URL contenga '%s'", fragmento)
+        self.espera.until(EC.url_contains(fragmento))
 
     def texto_de(self, localizador: tuple) -> str:
         return self.esperar_visible(localizador).text.strip()
