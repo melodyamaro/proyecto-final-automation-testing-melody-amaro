@@ -23,9 +23,10 @@ class InventoryPage(BasePage):
         return self.texto_de(self.TITULO)
 
     def agregar_producto(self, nombre_producto: str) -> None:
-        """Agrega un producto usando el id que SauceDemo deriva de su nombre."""
-        identificador = f"add-to-cart-{self._slug(nombre_producto)}"
-        self.click((By.ID, identificador))
+        """Agrega un producto y espera a que el botón pase a 'Remove'."""
+        slug = self._slug(nombre_producto)
+        self.click((By.ID, f"add-to-cart-{slug}"))
+        self.esperar_visible((By.ID, f"remove-{slug}"))
         self.logger.info("Producto agregado al carrito: %s", nombre_producto)
 
     def cantidad_en_carrito(self) -> int:
@@ -67,11 +68,13 @@ class InventoryPage(BasePage):
 
     def ir_al_carrito(self) -> None:
         self.click(self.CARRITO)
+        self.esperar_url("cart.html")
 
     def cerrar_sesion(self) -> None:
         self.logger.info("Cerrando la sesión desde el menú lateral.")
         self.click(self.MENU)
         self.click(self.LOGOUT)
+        self.esperar_visible((By.ID, "login-button"))
 
     @staticmethod
     def _slug(nombre_producto: str) -> str:

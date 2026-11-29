@@ -22,12 +22,14 @@ class CheckoutPage(BasePage):
         self.escribir(self.APELLIDO, apellido)
         self.escribir(self.CODIGO_POSTAL, codigo_postal)
         self.click(self.CONTINUAR)
+        self.esperar_url("checkout-step-two.html")
 
     def productos_en_resumen(self) -> list[str]:
         return self.textos_de_todos(self.NOMBRES)
 
     def finalizar_compra(self) -> None:
         self.click(self.FINALIZAR)
+        self.esperar_url("checkout-complete.html")
 
     def mensaje_de_confirmacion(self) -> str:
         return self.texto_de(self.MENSAJE_FINAL)
